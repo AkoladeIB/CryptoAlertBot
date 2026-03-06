@@ -11,10 +11,10 @@ A professional, fully-featured alert bot that monitors cryptocurrency and stock 
   - Percentage change alerts (e.g., "ETH dropped 5% in 1 hour")
   - Strategy signal alerts (RSI, Moving Averages, etc.)
 - **Multi-channel Notifications**
-  - 📱 Telegram
-  - 💬 Discord
-  - 📧 Email
-  - 📲 SMS (via Twilio)
+  - Telegram
+  - Discord
+  - Email
+  - SMS (via Twilio)
 
 ### Advanced Features
 - **Custom Alert Rules** - Define your own price and percentage-based alerts
@@ -28,7 +28,7 @@ A professional, fully-featured alert bot that monitors cryptocurrency and stock 
   - Risk analysis (max drawdown)
   - Trade history
 
-## Tech Stack 🛠️
+## What You Need 🛠️
 
 - **Python 3.8+**
 - **Data Sources**: Binance API, Yahoo Finance
