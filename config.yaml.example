@@ -1,0 +1,150 @@
+# Crypto/Stock Alert Bot Configuration
+
+# API Keys
+binance:
+  api_key: "YOUR_BINANCE_API_KEY"
+  api_secret: "YOUR_BINANCE_API_SECRET"
+  testnet: true  # Set to true to use testnet, false for production
+  market_type: "spot"  # "spot" or "futures"
+
+oanda:
+  api_key: "YOUR_OANDA_API_KEY"
+  account_type: "practice"  # "practice" or "live"
+
+twelvedata:
+  api_key: "YOUR_TWELVEDATA_API_KEY"
+
+alphavantage:
+  api_key: "YOUR_ALPHAVANTAGE_API_KEY"
+
+# Notification Channels
+notifications:
+  telegram:
+    enabled: true
+    bot_token: "YOUR_TELEGRAM_BOT_TOKEN"
+    chat_id: "YOUR_CHAT_ID"
+
+  discord:
+    enabled: true
+    webhook_url: "YOUR_DISCORD_WEBHOOK_URL"
+
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender_email: "your_email@gmail.com"
+    sender_password: "your_app_password"
+    recipient_emails:
+      - "recipient@example.com"
+
+  sms:
+    enabled: false
+    twilio_account_sid: "YOUR_TWILIO_ACCOUNT_SID"
+    twilio_auth_token: "YOUR_TWILIO_AUTH_TOKEN"
+    twilio_phone_number: "+1234567890"
+    recipient_phone_numbers:
+      - "+0987654321"
+
+# Alert Rules
+alert_rules:
+  # Price threshold alerts
+  - name: "BTC Price Alert"
+    type: "price_threshold"
+    symbol: "BTCUSDT"
+    source: "binance"  # binance or yahoo
+    condition: "above"  # above, below
+    threshold: 70000
+    enabled: true
+
+  - name: "ETH Price Alert"
+    type: "price_threshold"
+    symbol: "ETHUSDT"
+    source: "binance"
+    condition: "below"
+    threshold: 3000
+    enabled: true
+
+  # Percentage change alerts
+  - name: "BTC 5% Drop"
+    type: "percentage_change"
+    symbol: "BTCUSDT"
+    source: "binance"
+    timeframe: "1h"  # 1m, 5m, 15m, 1h, 4h, 1d
+    condition: "below"
+    percentage: -5
+    enabled: true
+
+  - name: "AAPL 3% Gain"
+    type: "percentage_change"
+    symbol: "AAPL"
+    source: "yahoo"
+    timeframe: "1d"
+    condition: "above"
+    percentage: 3
+    enabled: true
+
+  # Strategy signal alerts
+  - name: "BTC RSI Oversold"
+    type: "strategy_signal"
+    symbol: "BTCUSDT"
+    source: "binance"
+    strategy: "rsi_oversold"
+    parameters:
+      period: 14
+      threshold: 30
+    enabled: true
+
+  - name: "ETH Moving Average Cross"
+    type: "strategy_signal"
+    symbol: "ETHUSDT"
+    source: "binance"
+    strategy: "ma_crossover"
+    parameters:
+      fast_period: 50
+      slow_period: 200
+    enabled: true
+
+  # OANDA Forex alerts
+  - name: "EUR/USD Price Alert"
+    type: "price_threshold"
+    symbol: "EUR_USD"
+    source: "oanda"
+    condition: "above"
+    threshold: 1.10
+    enabled: false
+
+  # TwelveData alerts (stocks/crypto/forex)
+  - name: "TSLA Price Alert"
+    type: "price_threshold"
+    symbol: "TSLA"
+    source: "twelvedata"
+    condition: "below"
+    threshold: 200
+    enabled: false
+
+  # Alpha Vantage alerts (stocks)
+  - name: "GOOGL Daily Change"
+    type: "percentage_change"
+    symbol: "GOOGL"
+    source: "alphavantage"
+    timeframe: "1d"
+    condition: "above"
+    percentage: 2
+    enabled: false
+
+# Scheduler Settings
+scheduler:
+  check_interval: 60  # seconds between checks
+  timezone: "UTC"
+
+# Backtesting Settings
+backtesting:
+  enabled: true
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+  initial_capital: 10000
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/alert_bot.log"

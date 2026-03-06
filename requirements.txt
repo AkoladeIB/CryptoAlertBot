@@ -1,0 +1,21 @@
+# Core dependencies
+pyyaml>=6.0
+apscheduler>=3.10.0
+requests>=2.31.0
+
+# Data sources
+python-binance>=1.0.19
+yfinance>=0.2.28
+
+# Notifications
+twilio>=8.10.0
+
+# Optional: For advanced features
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Development
+pytest>=7.4.0
+pytest-cov>=4.1.0
+black>=23.7.0
+flake8>=6.1.0
